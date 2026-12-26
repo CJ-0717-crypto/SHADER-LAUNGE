@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADER-LAUNGE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Page load වෙනකොට මුලින්ම පේන Preloader එක -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-box">
+      <img src="logo.png" alt="SHADER-LAUNGE Logo" class="preloader-logo" />
+      <p class="preloader-name">SHADER-LAUNGE</p>
+    </div>
+  </div>
+
+  <!-- පිටුවේ ඉහළ කොටස -->
+  <header id="home" class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>SHADER-LAUNGE</h1>
+        <p class="tagline">CREATIVE HUB / GAMING ZONE / SOCIAL CLUB</p>
+      </div>
+
+      <nav class="nav-menu" aria-label="ප්‍රධාන මෙනුව">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#work" class="nav-link">Work</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ප්‍රධාන විස්තර කොටස් -->
+  <main class="main-content">
+    <section id="about" class="box">
+      <h2>About</h2>
+      <p>මෙතනට SHADER-LAUNGE ගැන විස්තරය පස්සේ edit කරලා දාන්න පුළුවන්.</p>
+
+      <div class="action-row">
+        <button type="button" id="welcomeBtn" class="btn">
+          පණිවිඩය බලන්න
+        </button>
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="work" class="box">
+      <h2>Work</h2>
+      <p>CREATIVE HUB, GAMING ZONE, සහ SOCIAL CLUB ව්‍යාපෘති විස්තර මෙතනට එකතු කරමු.</p>
+    </section>
+  </main>
+
+  <!-- පිටුවේ පහළ කොටස -->
+  <footer class="footer">
+    <p>© 2026 SHADER-LAUNGE</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
