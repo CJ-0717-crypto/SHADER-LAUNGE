@@ -1,734 +1,426 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHADER-LAUNGE | Design. Play. Connect.</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron & Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADER-LAUNGE | Design. Play. Connect.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: rgba(18, 24, 38, 0.72);
+      --border: rgba(0, 245, 255, 0.18);
+      --cyan: #00f5ff;
+      --purple: #8b5cf6;
+      --text: #e6f1ff;
+      --muted: #94a3b8;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Orbitron', 'sans-serif'],
-                        sans: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        cyber: {
-                            bg: '#0B0E14',
-                            card: 'rgba(17, 24, 39, 0.55)',
-                            cyan: '#00F5FF',
-                            purple: '#8B5CF6',
-                        }
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                        'grid-move': 'gridMove 20s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        },
-                        gridMove: {
-                            '0%': { backgroundPosition: '0 0' },
-                            '100%': { backgroundPosition: '40px 40px' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-    <style>
-        body {
-            background-color: #0B0E14;
-            color: #E2E8F0;
-            overflow-x: hidden;
-        }
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(139, 92, 246, 0.18), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(0, 245, 255, 0.15), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        .cyber-grid {
-            background-image:
-                linear-gradient(to right, rgba(0, 245, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
-            background-size: 40px 40px;
-            animation: gridMove 20s linear infinite;
-        }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background: rgba(11, 14, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .glass {
-            background: rgba(17, 24, 39, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 1rem;
+    }
 
-        .glass-hover {
-            transition: all 0.3s ease;
-        }
-        .glass-hover:hover {
-            border-color: rgba(0, 245, 255, 0.45);
-            box-shadow: 0 0 25px rgba(0, 245, 255, 0.15), inset 0 0 15px rgba(139, 92, 246, 0.08);
-            transform: translateY(-4px);
-        }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
 
-        .text-glow-cyan {
-            text-shadow: 0 0 15px rgba(0, 245, 255, 0.5), 0 0 30px rgba(0, 245, 255, 0.25);
-        }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
 
-        .btn-glow-cyan {
-            box-shadow: 0 0 20px rgba(0, 245, 255, 0.35);
-            transition: all 0.25s ease;
-        }
-        .btn-glow-cyan:hover {
-            box-shadow: 0 0 30px rgba(0, 245, 255, 0.65);
-            transform: translateY(-2px);
-        }
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
 
-        .top-emblem {
-            transform: scale(1.1);
-            box-shadow: 0 0 28px rgba(0, 245, 255, 0.22), 0 0 40px rgba(139, 92, 246, 0.16);
-        }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
 
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B0E14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(0, 245, 255, 0.25);
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 245, 255, 0.5);
-        }
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1rem 3.5rem;
+    }
 
-        .art-neon-hex {
-            background: radial-gradient(circle at 30% 30%, #00F5FF 0%, #0B0E14 60%), linear-gradient(135deg, #8B5CF6 0%, #0B0E14 100%);
-        }
-        .art-cyber-wave {
-            background: linear-gradient(120deg, #0B0E14 0%, #4C1D95 45%, #00F5FF 100%);
-        }
-        .art-amoled-grid {
-            background: repeating-linear-gradient(45deg, #0B0E14, #0B0E14 10px, #111827 10px, #111827 20px), radial-gradient(circle at center, rgba(0,245,255,0.4), transparent 70%);
-            background-blend-mode: screen;
-        }
-        .art-synth-sun {
-            background: linear-gradient(180deg, #0B0E14 0%, #2E1065 55%, #00F5FF 100%);
-        }
-        .art-glitch-pulse {
-            background: radial-gradient(circle at 70% 20%, rgba(139, 92, 246, 0.8), transparent 50%), radial-gradient(circle at 20% 80%, rgba(0, 245, 255, 0.7), transparent 50%), #0B0E14;
-        }
-        .art-prism-edge {
-            background: conic-gradient(from 180deg at 50% 50%, #0B0E14 0deg, #00F5FF 120deg, #8B5CF6 240deg, #0B0E14 360deg);
-        }
-    </style>
+    .tag {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--cyan);
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 0 24px rgba(0, 245, 255, 0.25);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.3rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #070a10;
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.25);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .section {
+      margin-top: 3rem;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(0, 245, 255, 0.14);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 245, 255, 0.45);
+    }
+
+    .card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .lounge-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .chat-log {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      padding-right: 0.25rem;
+    }
+
+    .msg {
+      background: rgba(11, 14, 20, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .msg strong {
+      color: var(--cyan);
+      margin-right: 0.4rem;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .chat-input {
+      flex: 1 1 220px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(11, 14, 20, 0.85);
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 3.5rem;
+    }
+  </style>
 </head>
-<body class="font-sans antialiased relative selection:bg-cyber-cyan selection:text-cyber-bg">
-
-    <!-- Ambient Background Glow Orbs -->
-    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
-    <div class="fixed top-0 -left-40 w-96 h-96 bg-cyber-cyan/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow z-0"></div>
-    <div class="fixed bottom-0 -right-40 w-96 h-96 bg-cyber-purple/15 rounded-full blur-[120px] pointer-events-none animate-pulse-slow z-0"></div>
-
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-50 glass border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- Logo -->
-                <a href="#home" class="font-display font-bold text-lg sm:text-xl tracking-wider text-white flex items-center gap-2 group">
-                    <span class="w-2.5 h-2.5 rounded-full bg-cyber-cyan shadow-[0_0_10px_#00F5FF] group-hover:animate-ping"></span>
-                    <span class="bg-gradient-to-r from-cyber-cyan via-white to-cyber-purple bg-clip-text text-transparent">SHADER-LAUNGE</span>
-                </a>
-
-                <!-- Desktop Links -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                    <a href="#home" class="hover:text-cyber-cyan transition-colors">Home</a>
-                    <a href="#design-lab" class="hover:text-cyber-cyan transition-colors">Design Lab</a>
-                    <a href="#gaming-zone" class="hover:text-cyber-cyan transition-colors">Gaming Zone</a>
-                    <a href="#lounge" class="hover:text-cyber-cyan transition-colors">The Lounge</a>
-                    <a href="#about" class="hover:text-cyber-cyan transition-colors">About</a>
-                </nav>
-
-                <!-- CTA & Mobile Menu Toggle -->
-                <div class="flex items-center gap-3">
-                    <a href="#lounge" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple text-cyber-bg font-bold text-sm btn-glow-cyan">
-                        <i data-lucide="zap" class="w-4 h-4"></i>
-                        Join Squad
-                    </a>
-                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-cyber-cyan hover:bg-white/5 transition-colors">
-                        <i data-lucide="menu" class="w-6 h-6"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
-            <a href="#home" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-cyber-cyan">Home</a>
-            <a href="#design-lab" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-cyber-cyan">Design Lab</a>
-            <a href="#gaming-zone" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-cyber-cyan">Gaming Zone</a>
-            <a href="#lounge" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-cyber-cyan">The Lounge</a>
-            <a href="#about" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5 hover:text-cyber-cyan">About</a>
-            <a href="#lounge" class="block text-center mt-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple text-cyber-bg font-bold text-sm">
-                Join Squad
-            </a>
-        </div>
-    </header>
-
-    <main class="relative z-10">
-        <!-- 1. Hero Section -->
-        <section id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 md:pt-16 md:pb-32 text-center">
-            <!-- Top Neon Emblem (No external image file required) -->
-            <div class="flex justify-center mb-8">
-                <div class="top-emblem w-20 h-20 rounded-2xl glass border border-cyber-cyan/40 flex items-center justify-center">
-                    <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                        <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" stroke="#00F5FF" stroke-width="2.5" />
-                        <path d="M17 18L24 14L31 18L24 22L17 18Z" fill="#00F5FF" fill-opacity="0.25" stroke="#00F5FF" stroke-width="2" />
-                        <path d="M17 26L24 30L31 26" stroke="#8B5CF6" stroke-width="2.2" stroke-linecap="round" />
-                    </svg>
-                </div>
-            </div>
-
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-cyber-cyan/30 text-cyber-cyan text-xs sm:text-sm font-medium mb-8 animate-float">
-                <span class="w-2 h-2 rounded-full bg-cyber-cyan animate-pulse"></span>
-                WELCOME TO SHADER-LAUNGE
-            </div>
-
-            <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl tracking-tight text-white mb-6 text-glow-cyan">
-                SHADER-LAUNGE
-            </h1>
-
-            <p class="font-display text-lg sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-cyber-purple font-semibold tracking-widest uppercase mb-5">
-                Design. Play. Connect.
-            </p>
-
-            <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
-                Your digital space for wallpapers and design assets, FPS and HUD gaming guides, and squad community chats.
-            </p>
-
-            <!-- Hero CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-                <a href="#design-lab" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-cyber-cyan text-cyber-bg font-bold text-base flex items-center justify-center gap-2 btn-glow-cyan">
-                    <i data-lucide="layers" class="w-5 h-5"></i>
-                    Explore Designs
-                </a>
-                <a href="#lounge" class="w-full sm:w-auto px-8 py-3.5 rounded-xl glass border border-cyber-purple/50 text-white hover:bg-cyber-purple/20 font-bold text-base flex items-center justify-center gap-2 transition-all">
-                    <i data-lucide="message-square" class="w-5 h-5 text-cyber-purple"></i>
-                    Enter Lounge
-                </a>
-            </div>
-
-            <!-- Floating Cyber Stats -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                <div class="glass rounded-2xl p-5 glass-hover">
-                    <div class="font-display text-2xl sm:text-3xl font-bold text-cyber-cyan mb-1">Wallpapers</div>
-                    <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Design Lab Assets</div>
-                </div>
-                <div class="glass rounded-2xl p-5 glass-hover">
-                    <div class="font-display text-2xl sm:text-3xl font-bold text-cyber-purple mb-1">FPS Guides</div>
-                    <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">Gaming Zone Tips</div>
-                </div>
-                <div class="glass rounded-2xl p-5 glass-hover">
-                    <div class="font-display text-2xl sm:text-3xl font-bold text-white mb-1">4 Rooms</div>
-                    <div class="text-xs sm:text-sm text-slate-400 uppercase tracking-wider">The Lounge Chat</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. Design Lab Section -->
-        <section id="design-lab" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-                <div>
-                    <div class="text-cyber-cyan font-display text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
-                        <i data-lucide="palette" class="w-4 h-4"></i> Visual Assets & Portfolio
-                    </div>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Design Lab</h2>
-                </div>
-
-                <!-- Filter Tabs -->
-                <div class="flex flex-wrap gap-2" id="filter-tabs">
-                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-cyber-cyan text-cyber-bg transition-all">All</button>
-                    <button data-filter="logos" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium glass text-slate-300 hover:text-white transition-all">Logos & Posters</button>
-                    <button data-filter="wallpapers" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium glass text-slate-300 hover:text-white transition-all">Wallpapers</button>
-                    <button data-filter="thumbnails" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium glass text-slate-300 hover:text-white transition-all">Thumbnails</button>
-                </div>
-            </div>
-
-            <!-- Gallery Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="design-grid"></div>
-        </section>
-
-        <!-- 3. Gaming Zone Section -->
-        <section id="gaming-zone" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-            <div class="mb-12">
-                <div class="text-cyber-purple font-display text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
-                    <i data-lucide="gamepad-2" class="w-4 h-4"></i> FPS Boost & Layouts
-                </div>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">Gaming Zone</h2>
-                <p class="text-slate-400 max-w-2xl">Optimized settings, custom HUDs, and low-end PC configs to give your squad a smoother experience.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="gaming-grid"></div>
-        </section>
-
-        <!-- 4. The Lounge (Interactive UI Preview) -->
-        <section id="lounge" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-            <div class="mb-10">
-                <div class="text-cyber-cyan font-display text-xs uppercase tracking-widest mb-2 flex items-center gap-2">
-                    <i data-lucide="radio" class="w-4 h-4"></i> Community Channel Preview
-                </div>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">The Lounge</h2>
-                <p class="text-slate-400">Switch between topic rooms and test messages in this local browser preview (messages stay in your current tab).</p>
-            </div>
-
-            <div class="glass rounded-2xl overflow-hidden border border-white/10 shadow-2xl grid grid-cols-1 md:grid-cols-4 min-h-[500px]">
-                <!-- Sidebar Channels -->
-                <aside class="bg-black/30 border-b md:border-b-0 md:border-r border-white/10 p-4 flex flex-col">
-                    <div class="text-xs font-display uppercase tracking-widest text-slate-400 mb-3 px-2">Channels</div>
-                    <div class="flex md:flex-col gap-1.5 overflow-x-auto pb-2 md:pb-0" id="channel-list"></div>
-
-                    <!-- Username Input -->
-                    <div class="mt-auto pt-6 hidden md:block">
-                        <label for="chat-username" class="text-xs text-slate-400 block mb-1.5 px-1">Your Display Name</label>
-                        <input type="text" id="chat-username" value="Guest" maxlength="20" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-cyber-cyan transition-colors">
-                    </div>
-                </aside>
-
-                <!-- Chat Main Area -->
-                <div class="md:col-span-3 flex flex-col h-[480px] md:h-[520px]">
-                    <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-cyber-cyan font-bold text-lg">#</span>
-                            <span id="current-channel-name" class="font-display font-bold text-white tracking-wide">general-chat</span>
-                        </div>
-                        <span class="flex items-center gap-1.5 text-xs text-cyber-cyan bg-cyber-cyan/10 px-2.5 py-1 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-cyber-cyan"></span>
-                            Local Preview
-                        </span>
-                    </div>
-
-                    <div class="px-4 py-2 border-b border-white/10 md:hidden flex items-center gap-2 bg-black/20">
-                        <label for="chat-username-mobile" class="text-xs text-slate-400 whitespace-nowrap">Tag:</label>
-                        <input type="text" id="chat-username-mobile" value="Guest" maxlength="20" class="w-full px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-white focus:outline-none focus:border-cyber-cyan">
-                    </div>
-
-                    <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
-
-                    <form id="chat-form" class="p-4 border-t border-white/10 bg-black/20 flex gap-3">
-                        <input type="text" id="chat-input" placeholder="Message #general-chat..." autocomplete="off" class="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyber-cyan transition-colors">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple text-cyber-bg font-bold text-sm flex items-center gap-2 hover:opacity-90 transition-opacity shrink-0">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                            <span class="hidden sm:inline">Send</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. About Section -->
-        <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/5">
-            <div class="glass rounded-2xl p-8 border border-white/10 max-w-4xl mx-auto">
-                <div class="text-cyber-cyan font-display text-xs uppercase tracking-widest mb-2">About SHADER-LAUNGE</div>
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">Creator & Gaming Hub</h2>
-                <p class="text-slate-300 leading-relaxed mb-6">
-                    Welcome to <strong class="text-white">SHADER-LAUNGE</strong> — starting out with wallpapers and visual assets, practical gaming guides, and community lounge rooms before expanding into more challenges, clips, and events.
-                </p>
-                <div class="flex flex-wrap gap-3">
-                    <span class="px-3 py-1.5 rounded-lg bg-cyber-cyan/10 text-cyber-cyan text-xs font-medium border border-cyber-cyan/20">Graphic Design</span>
-                    <span class="px-3 py-1.5 rounded-lg bg-cyber-purple/10 text-cyber-purple text-xs font-medium border border-cyber-purple/20">Gaming Guides</span>
-                    <span class="px-3 py-1.5 rounded-lg bg-white/5 text-slate-300 text-xs font-medium border border-white/10">Squad Lounge</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-white/10 py-8 text-center text-slate-500 text-sm relative z-10">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="font-display text-white tracking-wider">SHADER-LAUNGE</div>
-            <div>&copy; 2026 SHADER-LAUNGE. Built for creators &amp; gamers.</div>
-        </div>
-    </footer>
-
-    <!-- Preview Modal -->
-    <div id="preview-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="glass rounded-2xl max-w-lg w-full overflow-hidden border border-cyber-cyan/40 shadow-[0_0_40px_rgba(0,245,255,0.2)]">
-            <div id="modal-visual" class="h-48 w-full relative flex items-center justify-center">
-                <button type="button" id="close-modal-btn" aria-label="Close modal" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 text-white hover:bg-cyber-cyan hover:text-cyber-bg flex items-center justify-center transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <div class="p-6">
-                <span id="modal-tag" class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-cyber-cyan/15 text-cyber-cyan mb-3 uppercase tracking-wider"></span>
-                <h3 id="modal-title" class="font-display text-2xl font-bold text-white mb-2"></h3>
-                <p id="modal-desc" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
-                <div id="modal-extra" class="mb-6"></div>
-                <div class="flex justify-end gap-3">
-                    <button type="button" id="modal-close-secondary" class="px-4 py-2 rounded-xl glass text-slate-300 text-sm hover:text-white">Close</button>
-                    <button type="button" id="modal-action-btn" class="px-5 py-2 rounded-xl bg-cyber-cyan text-cyber-bg font-bold text-sm btn-glow-cyan flex items-center gap-2">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span id="modal-action-text">Download / View</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+<body>
+  <nav class="nav" aria-label="Primary Navigation">
+    <a href="#home" class="logo">SHADER-LAUNGE</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#design-lab">Design Lab</a>
+      <a href="#gaming-zone">Gaming Zone</a>
+      <a href="#lounge">The Lounge</a>
+      <a href="#about">About</a>
     </div>
+  </nav>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-[110] hidden glass border border-cyber-cyan/50 text-white px-5 py-3 rounded-xl shadow-[0_0_20px_rgba(0,245,255,0.25)] items-center gap-2.5 text-sm font-medium">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-cyber-cyan"></i>
-        <span id="toast-message">Action completed!</span>
-    </div>
+  <main class="container">
+    <section id="home" class="hero">
+      <span class="tag">DESIGN. PLAY. CONNECT.</span>
+      <h1>SHADER-LAUNGE</h1>
+      <p class="subtitle">
+        Starting with wallpapers and design assets, practical gaming guides, and community lounge rooms.
+      </p>
+      <div class="hero-actions">
+        <a href="#design-lab" class="btn btn-primary">Explore Design Lab</a>
+        <a href="#lounge" class="btn btn-ghost">Open The Lounge</a>
+      </div>
+    </section>
 
-    <script>
-        lucide.createIcons();
+    <section id="design-lab" class="section">
+      <h2 class="section-title">Design Lab</h2>
 
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+      <div class="filters" role="group" aria-label="Design Lab Filters">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="logos-posters">Logos &amp; Posters</button>
+        <button type="button" class="filter-btn" data-filter="wallpapers">Wallpapers</button>
+        <button type="button" class="filter-btn" data-filter="thumbnails">Thumbnails</button>
+      </div>
+
+      <div class="grid" id="designGrid">
+        <article class="card design-card" data-category="all">
+          <h3>All</h3>
+          <p>Full collection of design assets, visual concepts, and starter templates in Design Lab.</p>
+        </article>
+        <article class="card design-card" data-category="logos-posters">
+          <h3>Logos &amp; Posters</h3>
+          <p>Brand emblems, event posters, shop banners, and showcase visual concepts.</p>
+        </article>
+        <article class="card design-card" data-category="wallpapers">
+          <h3>Wallpapers</h3>
+          <p>Dark AMOLED and gaming wallpapers for mobile and desktop screens.</p>
+        </article>
+        <article class="card design-card" data-category="thumbnails">
+          <h3>Thumbnails</h3>
+          <p>High-contrast video thumbnails, stream covers, and layout ideas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gaming-zone" class="section">
+      <h2 class="section-title">Gaming Zone</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>FPS &amp; HUD Guides</h3>
+          <p>Practical sensitivity, custom HUD, and frame-rate stability tips.</p>
+        </article>
+        <article class="card">
+          <h3>Updates &amp; Clips</h3>
+          <p>Patch notes, game highlights, and match moments.</p>
+        </article>
+        <article class="card">
+          <h3>Squads &amp; Rooms</h3>
+          <p>Team-up notes and casual custom lobby ideas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="lounge" class="section">
+      <h2 class="section-title">The Lounge (Local Preview)</h2>
+      <div class="lounge-box">
+        <div id="chatLog" class="chat-log" aria-live="polite">
+          <div class="msg"><strong>SHADER-LAUNGE:</strong> Welcome! Test a note below in this browser preview.</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" class="chat-input" type="text" maxlength="160" placeholder="Write a preview message..." aria-label="Preview message" />
+          <button type="submit" class="btn btn-primary">Post</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="section-title">About</h2>
+      <div class="card">
+        <h3>SHADER-LAUNGE</h3>
+        <p>
+          A personal creative and gaming hub rolling out in stages—starting with wallpapers, gaming guides, and lounge chats.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    SHADER-LAUNGE &bull; Design. Play. Connect.
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const designCards = document.querySelectorAll('.design-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        designCards.forEach((card) => {
+          const cardCategory = card.dataset.category;
+          const showCard = selected === 'all' || cardCategory === selected;
+          card.style.display = showCard ? '' : 'none';
         });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+      });
+    });
 
-        let toastTimeout;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 3000);
-        }
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatLog = document.getElementById('chatLog');
 
-        const designItems = [
-            {
-                id: 1,
-                title: "Neon Hex Esports Logo",
-                category: "logos",
-                label: "Logos & Posters",
-                artClass: "art-neon-hex",
-                desc: "Minimal futuristic emblem designed for gaming squads, servers, and streams."
-            },
-            {
-                id: 2,
-                title: "Cyber Wave Wallpaper",
-                category: "wallpapers",
-                label: "Wallpapers",
-                artClass: "art-cyber-wave",
-                desc: "Dark AMOLED-friendly wallpaper with cyan and purple light gradients."
-            },
-            {
-                id: 3,
-                title: "Clutch Thumbnail Pack",
-                category: "thumbnails",
-                label: "Thumbnails",
-                artClass: "art-glitch-pulse",
-                desc: "High-contrast thumbnail layout idea for gaming highlights and montages."
-            },
-            {
-                id: 4,
-                title: "AMOLED Grid Wallpaper",
-                category: "wallpapers",
-                label: "Wallpapers",
-                artClass: "art-amoled-grid",
-                desc: "Clean dark grid wallpaper built for OLED displays."
-            },
-            {
-                id: 5,
-                title: "Tournament Poster Concept",
-                category: "logos",
-                label: "Logos & Posters",
-                artClass: "art-synth-sun",
-                desc: "Custom room event poster layout for squad matches."
-            },
-            {
-                id: 6,
-                title: "Prism Edge Banner Style",
-                category: "thumbnails",
-                label: "Thumbnails",
-                artClass: "art-prism-edge",
-                desc: "Conic neon gradient banner and thumbnail concept."
-            }
-        ];
+    chatForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
 
-        const designGrid = document.getElementById('design-grid');
-        function renderDesigns(filter = 'all') {
-            const filtered = filter === 'all' ? designItems : designItems.filter(item => item.category === filter);
-            designGrid.innerHTML = filtered.map(item => `
-                <article onclick="openDesignModal(${item.id})" class="glass glass-hover rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
-                    <div class="h-48 ${item.artClass} relative overflow-hidden flex items-center justify-center p-6">
-                        <div class="w-16 h-16 rounded-2xl border border-white/20 bg-black/25 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                            <i data-lucide="sparkles" class="w-7 h-7 text-white"></i>
-                        </div>
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/50 backdrop-blur-sm text-[11px] font-semibold text-cyber-cyan border border-white/10">${item.label}</span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-display font-bold text-lg text-white mb-1.5 group-hover:text-cyber-cyan transition-colors">${item.title}</h3>
-                            <p class="text-slate-400 text-sm line-clamp-2">${item.desc}</p>
-                        </div>
-                        <div class="mt-4 text-xs font-semibold text-cyber-cyan flex items-center gap-1">
-                            Quick Preview <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                        </div>
-                    </div>
-                </article>
-            `).join('');
-            lucide.createIcons();
-        }
+      const msgEl = document.createElement('div');
+      msgEl.className = 'msg';
 
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-cyber-cyan', 'text-cyber-bg', 'font-semibold');
-                    b.classList.add('glass', 'text-slate-300', 'font-medium');
-                });
-                btn.classList.remove('glass', 'text-slate-300', 'font-medium');
-                btn.classList.add('bg-cyber-cyan', 'text-cyber-bg', 'font-semibold');
-                renderDesigns(btn.dataset.filter);
-            });
-        });
+      const authorEl = document.createElement('strong');
+      authorEl.textContent = 'Guest:';
 
-        const gamingGuides = [
-            {
-                id: 101,
-                title: "Mobile 4-Finger HUD & Sens",
-                platform: "Mobile",
-                artClass: "art-neon-hex",
-                summary: "Clean claw layout and frame rate settings for smoother mobile gameplay.",
-                tips: [
-                    "Keep graphics balanced for steady frame rate",
-                    "Test sensitivity gradually in training mode",
-                    "Avoid overlapping action buttons near screen edges"
-                ]
-            },
-            {
-                id: 102,
-                title: "Low-End PC FPS Boost Basics",
-                platform: "PC",
-                artClass: "art-cyber-wave",
-                summary: "Practical steps to reduce background load and stutters on entry-level PCs.",
-                tips: [
-                    "Close heavy background apps before launching games",
-                    "Keep graphics drivers updated",
-                    "Use borderless or exclusive fullscreen based on stability"
-                ]
-            },
-            {
-                id: 103,
-                title: "Emulator Stability Checklist",
-                platform: "Emulator",
-                artClass: "art-glitch-pulse",
-                summary: "Core settings to check when tuning an Android emulator on Windows.",
-                tips: [
-                    "Enable virtualization in BIOS if supported",
-                    "Assign sensible CPU cores and RAM",
-                    "Match FPS cap to your display capabilities"
-                ]
-            },
-            {
-                id: 104,
-                title: "Squad & Custom Room Prep",
-                platform: "Squad",
-                artClass: "art-synth-sun",
-                summary: "Simple habits for smooth squad matches and custom room lobbies.",
-                tips: [
-                    "Assign clear roles before the match starts",
-                    "Check ping and connection stability early",
-                    "Keep lobby rules clear for everyone"
-                ]
-            }
-        ];
+      msgEl.appendChild(authorEl);
+      msgEl.appendChild(document.createTextNode(text));
 
-        const gamingGrid = document.getElementById('gaming-grid');
-        function renderGamingGuides() {
-            gamingGrid.innerHTML = gamingGuides.map(guide => `
-                <article onclick="openGamingModal(${guide.id})" class="glass glass-hover rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-lg bg-cyber-purple/15 text-cyber-purple text-xs font-semibold border border-cyber-purple/30">${guide.platform}</span>
-                            <i data-lucide="cpu" class="w-5 h-5 text-slate-500 group-hover:text-cyber-cyan transition-colors"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-white mb-2 group-hover:text-cyber-cyan transition-colors">${guide.title}</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed">${guide.summary}</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-slate-300 group-hover:text-white">
-                        <span>View Quick Tips (${guide.tips.length})</span>
-                        <i data-lucide="chevron-right" class="w-4 h-4 text-cyber-cyan"></i>
-                    </div>
-                </article>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        const modal = document.getElementById('preview-modal');
-        const modalVisual = document.getElementById('modal-visual');
-        const modalTag = document.getElementById('modal-tag');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDesc = document.getElementById('modal-desc');
-        const modalExtra = document.getElementById('modal-extra');
-        const modalActionBtn = document.getElementById('modal-action-btn');
-        const modalActionText = document.getElementById('modal-action-text');
-
-        function closeModal() {
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-        document.getElementById('close-modal-btn').addEventListener('click', closeModal);
-        document.getElementById('modal-close-secondary').addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
-        window.openDesignModal = function(id) {
-            const item = designItems.find(d => d.id === id);
-            modalVisual.className = `h-48 w-full relative flex items-center justify-center ${item.artClass}`;
-            modalTag.textContent = item.label;
-            modalTitle.textContent = item.title;
-            modalDesc.textContent = item.desc;
-            modalExtra.innerHTML = `<div class="text-xs text-slate-400 bg-white/5 rounded-xl p-3 border border-white/10">Design Lab sample item • Link your file or Drive asset here when ready.</div>`;
-            modalActionText.textContent = 'Copy Title';
-            modalActionBtn.onclick = () => {
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(item.title).catch(() => {});
-                }
-                showToast(`Selected "${item.title}"`);
-                closeModal();
-            };
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.openGamingModal = function(id) {
-            const guide = gamingGuides.find(g => g.id === id);
-            modalVisual.className = `h-36 w-full relative flex items-center justify-center ${guide.artClass}`;
-            modalTag.textContent = `${guide.platform} Guide`;
-            modalTitle.textContent = guide.title;
-            modalDesc.textContent = guide.summary;
-            modalExtra.innerHTML = `
-                <ul class="space-y-2 text-sm text-slate-200 bg-black/30 p-4 rounded-xl border border-white/10">
-                    ${guide.tips.map(tip => `<li class="flex items-start gap-2"><span class="text-cyber-cyan mt-0.5">▸</span><span>${tip}</span></li>`).join('')}
-                </ul>
-            `;
-            modalActionText.textContent = 'Copy Tips';
-            modalActionBtn.onclick = () => {
-                const text = `${guide.title}\n` + guide.tips.map(t => `- ${t}`).join('\n');
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(text).catch(() => {});
-                }
-                showToast('Tips copied!');
-                closeModal();
-            };
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        const channels = [
-            { id: 'general-chat', name: 'general-chat' },
-            { id: 'design-feedback', name: 'design-feedback' },
-            { id: 'squad-finder', name: 'squad-finder' },
-            { id: 'tech-support', name: 'tech-support' },
-        ];
-
-        const chatData = {
-            'general-chat': [
-                { user: 'SHADER-LAUNGE', text: 'Welcome to SHADER-LAUNGE! Say hi and check out Design Lab or Gaming Zone.', time: '10:00 PM', isHost: true }
-            ],
-            'design-feedback': [
-                { user: 'SHADER-LAUNGE', text: 'Share wallpaper or poster ideas here as you build out Design Lab.', time: '09:45 PM', isHost: true }
-            ],
-            'squad-finder': [
-                { user: 'SHADER-LAUNGE', text: 'Looking for teammates or custom room lobbies? Drop a note in this preview.', time: '10:10 PM', isHost: true }
-            ],
-            'tech-support': [
-                { user: 'SHADER-LAUNGE', text: 'Need help with game settings or setup basics? Post a note here.', time: '09:15 PM', isHost: true }
-            ]
-        };
-
-        let activeChannel = 'general-chat';
-        const channelListEl = document.getElementById('channel-list');
-        const currentChannelNameEl = document.getElementById('current-channel-name');
-        const chatMessagesEl = document.getElementById('chat-messages');
-        const chatInputEl = document.getElementById('chat-input');
-
-        function renderChannels() {
-            channelListEl.innerHTML = channels.map(ch => {
-                const isActive = ch.id === activeChannel;
-                return `
-                    <button type="button" onclick="switchChannel('${ch.id}')" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center gap-2 whitespace-nowrap transition-all ${
-                        isActive ? 'bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30' : 'text-slate-400 hover:bg-white/5 hover:text-white border border-transparent'
-                    }">
-                        <span class="opacity-70">#</span> ${ch.name}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderMessages() {
-            const messages = chatData[activeChannel] || [];
-            chatMessagesEl.innerHTML = messages.map(m => `
-                <div class="flex flex-col gap-1">
-                    <div class="flex items-baseline gap-2">
-                        <span class="font-bold text-sm ${m.isHost ? 'text-cyber-cyan' : 'text-cyber-purple'}">${m.user}</span>
-                        <span class="text-[11px] text-slate-500">${m.time}</span>
-                    </div>
-                    <div class="text-slate-200 text-sm bg-white/[0.04] border border-white/5 rounded-xl rounded-tl-none px-4 py-2.5 max-w-[90%] w-fit">
-                        ${m.text}
-                    </div>
-                </div>
-            `).join('');
-            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
-        }
-
-        window.switchChannel = function(id) {
-            activeChannel = id;
-            currentChannelNameEl.textContent = id;
-            chatInputEl.placeholder = `Message #${id}...`;
-            renderChannels();
-            renderMessages();
-        };
-
-        const deskUser = document.getElementById('chat-username');
-        const mobUser = document.getElementById('chat-username-mobile');
-        deskUser.addEventListener('input', () => mobUser.value = deskUser.value);
-        mobUser.addEventListener('input', () => deskUser.value = mobUser.value);
-
-        document.getElementById('chat-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const text = chatInputEl.value.trim();
-            if (!text) return;
-            const username = (deskUser.value || 'Guest').trim();
-            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-            const safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            const safeUser = username.replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
-            chatData[activeChannel].push({
-                user: safeUser,
-                text: safeText,
-                time: now,
-                isHost: false
-            });
-            chatInputEl.value = '';
-            renderMessages();
-        });
-
-        renderDesigns();
-        renderGamingGuides();
-        renderChannels();
-        renderMessages();
-    </script>
+      chatLog.appendChild(msgEl);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      chatInput.value = '';
+    });
+  </script>
 </body>
 </html>
