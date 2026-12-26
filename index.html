@@ -159,36 +159,9 @@
       margin-bottom: 1rem;
     }
 
-    .filters {
-      display: flex;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.35rem;
-    }
-
-    .filter-btn {
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: rgba(0, 245, 255, 0.14);
-      color: var(--cyan);
-      border-color: var(--cyan);
-    }
-
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.15rem;
     }
 
@@ -306,30 +279,18 @@
 
     <section id="design-lab" class="section">
       <h2 class="section-title">Design Lab</h2>
-
-      <div class="filters" role="group" aria-label="Design Lab Filters">
-        <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="logos-posters">Logos &amp; Posters</button>
-        <button type="button" class="filter-btn" data-filter="wallpapers">Wallpapers</button>
-        <button type="button" class="filter-btn" data-filter="thumbnails">Thumbnails</button>
-      </div>
-
-      <div class="grid" id="designGrid">
-        <article class="card design-card" data-category="all">
-          <h3>All</h3>
-          <p>Full collection of design assets, visual concepts, and starter templates in Design Lab.</p>
-        </article>
-        <article class="card design-card" data-category="logos-posters">
-          <h3>Logos &amp; Posters</h3>
-          <p>Brand emblems, event posters, shop banners, and showcase visual concepts.</p>
-        </article>
-        <article class="card design-card" data-category="wallpapers">
+      <div class="grid">
+        <article class="card">
           <h3>Wallpapers</h3>
-          <p>Dark AMOLED and gaming wallpapers for mobile and desktop screens.</p>
+          <p>Dark AMOLED and gaming wallpapers for mobile and desktop setups.</p>
         </article>
-        <article class="card design-card" data-category="thumbnails">
-          <h3>Thumbnails</h3>
-          <p>High-contrast video thumbnails, stream covers, and layout ideas.</p>
+        <article class="card">
+          <h3>Showcase &amp; Tips</h3>
+          <p>Logos, posters, thumbnails, color ideas, and quick design notes.</p>
+        </article>
+        <article class="card">
+          <h3>Challenges</h3>
+          <p>Theme-based design prompts and community creations as the hub grows.</p>
         </article>
       </div>
     </section>
@@ -381,24 +342,6 @@
   </footer>
 
   <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const designCards = document.querySelectorAll('.design-card');
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selected = btn.dataset.filter;
-
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        designCards.forEach((card) => {
-          const cardCategory = card.dataset.category;
-          const showCard = selected === 'all' || cardCategory === selected;
-          card.style.display = showCard ? '' : 'none';
-        });
-      });
-    });
-
     const chatForm = document.getElementById('chatForm');
     const chatInput = document.getElementById('chatInput');
     const chatLog = document.getElementById('chatLog');
