@@ -343,6 +343,24 @@
       background: #0b0e14;
     }
 
+    .online-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      background: rgba(11, 14, 20, 0.65);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .online-list ul {
+      list-style: none;
+      margin-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      color: var(--text);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 2.5rem 1.5rem;
@@ -490,14 +508,22 @@
               <h3 style="color: var(--cyan); font-size: 1.05rem;">Live Discord Server</h3>
               <p style="color: var(--muted); font-size: 0.85rem;">Voice rooms, squad finder &amp; design feedback.</p>
             </div>
-            <a href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <a href="https://discord.gg/pdm2gRjUM" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               Join Discord
             </a>
           </div>
+
+          <div class="online-list">
+            <div id="discordStatus">
+              <span class="online-dot"></span>Add your Server ID below to load live online members
+            </div>
+            <ul id="discordOnlineMembers"></ul>
+          </div>
+
           <iframe
             class="discord-frame"
             src="https://discord.com/widget?id=YOUR_SERVER_ID&amp;theme=dark"
-            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+            sandbox="allow-popups allow-popups-to-escape-sandbox allow-scripts"
             loading="lazy"
             title="么_ＣＹＰＥＲ Discord Widget"
           ></iframe>
@@ -511,7 +537,7 @@
         <p class="section-sub" style="margin-bottom: 1rem;">
           Founded by Chanaka — a creative and gaming space built for designers, players, and squads.
         </p>
-        <p>Email: <strong style="color: var(--cyan);">chanakamadhusanka406@gmail.com</strong></p>
+        <p>Email: <strong style="color: var(--cyan);">cyperhub@example.com</strong></p>
         <p>WhatsApp: <strong style="color: var(--cyan);">+94 76 430 0256</strong></p>
       </div>
     </section>
@@ -520,7 +546,7 @@
   <footer>
     <div class="logo" style="font-size: 1.1rem;">么_ＣＹＰＥＲ</div>
     <div class="socials">
-      <a href="https://discord.gg/YOUR_INVITE_CODE" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://discord.gg/pdm2gRjUM" target="_blank" rel="noopener noreferrer">Discord</a>
       <a href="#">TikTok</a>
       <a href="#">YouTube</a>
       <a href="#">Instagram</a>
@@ -529,6 +555,8 @@
   </footer>
 
   <script>
+    const DISCORD_SERVER_ID = 'YOUR_SERVER_ID';
+
     function filterDesign(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -550,6 +578,44 @@
       box.scrollTop = box.scrollHeight;
       input.value = '';
     }
+
+    async function loadDiscordOnlineMembers() {
+      const statusEl = document.getElementById('discordStatus');
+      const listEl = document.getElementById('discordOnlineMembers');
+
+      if (!DISCORD_SERVER_ID || DISCORD_SERVER_ID === 'YOUR_SERVER_ID') {
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://discord.com/api/guilds/${DISCORD_SERVER_ID}/widget.json`);
+        if (!res.ok) throw new Error('Widget unavailable');
+        const data = await res.json();
+        const members = Array.isArray(data.members) ? data.members : [];
+        const count = typeof data.presence_count === 'number' ? data.presence_count : members.length;
+
+        statusEl.innerHTML = `<span class="online-dot"></span><strong>${count}</strong> online in ${data.name || 'Server'}`;
+        listEl.innerHTML = '';
+
+        if (members.length === 0) {
+          const li = document.createElement('li');
+          li.style.color = 'var(--muted)';
+          li.textContent = 'No public online member list available right now.';
+          listEl.appendChild(li);
+          return;
+        }
+
+        members.slice(0, 12).forEach(member => {
+          const li = document.createElement('li');
+          li.textContent = `• ${member.username}${member.game ? ` — ${member.game.name}` : ''}`;
+          listEl.appendChild(li);
+        });
+      } catch (err) {
+        statusEl.innerHTML = `<span class="online-dot" style="background:#eab308;"></span>Enable Server Widget in Discord settings to show live members`;
+      }
+    }
+
+    loadDiscordOnlineMembers();
   </script>
 </body>
 </html>
