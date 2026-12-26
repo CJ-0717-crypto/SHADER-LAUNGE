@@ -1,9 +1,9 @@
-window.addEventListener("load", function () {
+window.addEventListener("load", () => {
   const preloader = document.getElementById("preloader");
   if (preloader) {
-    setTimeout(function () {
+    setTimeout(() => {
       preloader.classList.add("hidden");
-    }, 500);
+    }, 350);
   }
 });
 
@@ -12,21 +12,13 @@ const statusMessage = document.getElementById("statusMessage");
 let hideMessageTimer = null;
 
 if (welcomeBtn && statusMessage) {
-  welcomeBtn.addEventListener("click", function () {
+  welcomeBtn.addEventListener("click", () => {
     clearTimeout(hideMessageTimer);
-
-    statusMessage.textContent = "SHADER-LAUNGE වෙබ් අඩවියට සාදරයෙන් පිළිගනිමු!";
     statusMessage.classList.remove("is-fading");
+    statusMessage.textContent = "SHADER-LAUNGE වෙත සාදරයෙන් පිළිගනිමු!";
 
-    hideMessageTimer = setTimeout(function () {
+    hideMessageTimer = setTimeout(() => {
       statusMessage.classList.add("is-fading");
-
-      setTimeout(function () {
-        if (statusMessage.classList.contains("is-fading")) {
-          statusMessage.textContent = "";
-          statusMessage.classList.remove("is-fading");
-        }
-      }, 300);
     }, 3000);
   });
 }
